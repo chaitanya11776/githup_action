@@ -1,5 +1,5 @@
 function showMessage() {
-    alert("Hello GitHub Actions!");
+ console.log("Hello GitHub Actions";
 }
 
 console.log("JavaScript file loaded successfully");
