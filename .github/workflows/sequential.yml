@@ -1,0 +1,36 @@
+name: Sequential Jobs Test
+
+on: workflow_dispatch
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repo code
+        uses: actions/checkout@v4
+
+      - name: Validate HTML file
+        run: test -f index.html
+
+  validate-js:
+    needs: validate-html
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repo code
+        uses: actions/checkout@v4
+
+      - name: Validate JS file
+        run: test -f script.js
+
+  validate-code:
+    needs: validate-js
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repo code
+        uses: actions/checkout@v4
+
+      - name: Validate JS code
+        run: node --check script.js
+
+      - name: Validate HTML code
+        run: npx --yes htmlhint index.html
